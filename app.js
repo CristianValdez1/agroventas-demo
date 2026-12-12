@@ -623,4 +623,25 @@ document.addEventListener("keydown", e => {
   if (e.key === "F9" && esAdmin() && E.vista === "sunat") { e.preventDefault(); subirSunat(); }
 });
 document.querySelectorAll(".rol button").forEach(b => (b.onclick = () => cambiarRol(b.dataset.rol)));
-pintar();
+
+// Enlaces directos (para compartir una pantalla): ?rol=admin&vista=plata&ejemplo=1&abrir=cobro
+function ejemplo() {
+  const vender = (lineas, pago, doc) => {
+    E.tabs[0].lineas = lineas; E.cobro = { paso: 3, doc: doc || "", cliente: CLIENTES.find(c => c.doc === doc) || null, pago, recibe: "", deja: {} };
+    confirmarVenta(); cerrar();
+  };
+  vender([{ pid: 1, pi: 0, q: 4, np: 0 }, { pid: 10, pi: 0, q: 2, np: 0 }], "Efectivo");
+  vender([{ pid: 6, pi: 0, q: 1, np: 1 }, { pid: 8, pi: 0, q: 1, np: 0 }], "Yape", "70214598");
+  vender([{ pid: 2, pi: 0, q: 10, np: 2 }], "Crédito", "20601234567");
+  vender([{ pid: 5, pi: 0, q: 2, np: 0 }], "Efectivo");
+  E.tabs[0].lineas = [{ pid: 1, pi: 0, q: 3, np: 0 }, { pid: 1, pi: 1, q: 5, np: 0 }, { pid: 9, pi: 0, q: 2, np: 0 }];
+  E.tabs[1].lineas = [{ pid: 7, pi: 0, q: 1, np: 0 }];
+}
+{
+  const q = new URLSearchParams(location.search);
+  if (q.get("ejemplo")) ejemplo();
+  if (q.get("rol") === "admin") E.rol = "admin";
+  if (q.get("vista") && V[q.get("vista")]) ir(q.get("vista")); else pintar();
+  if (q.get("abrir") === "cobro") { abrirCobro(); E.cobro.paso = 2; E.cobro.recibe = "500"; pasoCobro(); }
+  if (q.get("abrir") === "ticket" && E.ventas[0]) verTicket(E.ventas[E.ventas.length - 1]);
+}

@@ -63,7 +63,20 @@ database/  PostgreSQL en Docker
 
 ## 📸 Capturas
 
-> *(Agregar aquí 3 o 4 capturas con datos de prueba: venta, cierre de caja, kardex, reporte.)*
+**Tablero del Administrador**
+![Tablero del Administrador](capturas/05-agro-tablero-admin.png)
+
+**Venta: el saco en dorado, lo suelto en verde y Precio 1, 2 y 3**
+![Pantalla de venta](capturas/02-agro-venta.png)
+
+**Cobro en 3 pasos, con vuelto**
+![Cobro](capturas/03-agro-cobro.png)
+
+**Ticket con QR y total en letras**
+![Ticket](capturas/04-agro-ticket.png)
+
+**Dónde está la plata**
+![Cuentas del Administrador](capturas/06-agro-plata-admin.png)
 
 ---
 
