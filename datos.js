@@ -51,10 +51,10 @@ const POR_ENTREGAR = [
 ];
 
 const CUENTAS = [
-  { n: "Caja fuerte de la tienda", icono: "🔒", s: 4850 },
-  { n: "Yape de la tienda", icono: "📱", s: 1320 },
-  { n: "Banco · cuenta en soles", icono: "🏦", s: 18640 },
-  { n: "Banco · cuenta en dólares", icono: "💵", s: 2150, usd: true }
+  { n: "Caja fuerte de la tienda", icono: "lock", s: 4850 },
+  { n: "Yape de la tienda", icono: "phone", s: 1320 },
+  { n: "Banco · cuenta en soles", icono: "bank", s: 18640 },
+  { n: "Banco · cuenta en dólares", icono: "dollar", s: 2150, usd: true }
 ];
 const MOVIMIENTOS = [
   { f: "11/12 18:40", t: "Recibí de Rosa Quispe (cierre de caja)", c: "Caja fuerte de la tienda", q: 1830 },

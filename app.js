@@ -10,6 +10,41 @@ const E = {
   pedido: null, cobro: null
 };
 
+
+// Íconos de línea (estilo Lucide, como el sistema real)
+const P = {
+  home: '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+  wallet: '<path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3"/><path d="M3 7h16a2 2 0 0 1 2 2v3h-5a2 2 0 0 0 0 4h5"/>',
+  receipt: '<path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6"/>',
+  box: '<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/>',
+  note: '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>',
+  truck: '<path d="M2 6h12v10H2zM14 10h4l3 3v3h-7"/><circle cx="6.5" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/>',
+  bank: '<path d="M3 10h18L12 4zM5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 21h18"/>',
+  chart: '<path d="M4 20V11M10 20V5M16 20v-7M2 20h20"/>',
+  sunat: '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M9 15l2 2 4-4"/>',
+  cart: '<circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.2a1 1 0 0 0 1 .8h9.6a1 1 0 0 0 1-.8L21 7H6"/>',
+  hand: '<path d="M11 17l2 2a1.4 1.4 0 0 0 2-2"/><path d="m13 15 2.5 2.5a1.4 1.4 0 0 0 2-2l-3.8-3.8a2 2 0 0 0-2.8 0l-.9.9a1.4 1.4 0 0 1-2-2l2.8-2.8a3.5 3.5 0 0 1 4.6-.3l.4.3a3 3 0 0 0 2.1.6H21"/><path d="M21 4v11h-2M3 4v11h2l4 4"/>',
+  scale: '<path d="M12 3v18M7 21h10M3 7h18"/><path d="m6 7-3 7a3 3 0 0 0 6 0zM18 7l-3 7a3 3 0 0 0 6 0z"/>',
+  alert: '<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/>',
+  check: '<path d="M20 6 9 17l-5-5"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  id: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16a3 3 0 0 1 6 0M15 10h3M15 14h3"/>',
+  cash: '<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/>',
+  phone: '<rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/>',
+  card: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/>',
+  printer: '<path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/>',
+  download: '<path d="M12 3v12M7 10l5 5 5-5M4 21h16"/>',
+  upload: '<path d="M12 21V9M7 14l5-5 5 5M4 3h16"/>',
+  coins: '<circle cx="9" cy="9" r="6"/><path d="M18.1 10.4A6 6 0 1 1 10.4 18.1M8 7h1.5v4"/>',
+  help: '<circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/>',
+  x: '<path d="M18 6 6 18M6 6l12 12"/>',
+  chev: '<path d="m9 18 6-6-6-6"/>',
+  lock: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+  dollar: '<path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>',
+  dot: '<circle cx="12" cy="12" r="5" fill="currentColor" stroke="none"/>'
+};
+const ic = n => `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]}</svg>`;
+
 // ---------- Utilidades ----------
 const $ = s => document.querySelector(s);
 const S = v => "S/ " + Number(v).toLocaleString("es-PE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -53,22 +88,22 @@ function enLetras(monto) {
 // ---------- Menú según el rol ----------
 function menus() {
   const cajero = [
-    { v: "inicio", i: "🏠", n: "Inicio" },
-    { g: "caja", i: "💵", n: "Caja", hijos: [{ v: "venta", n: "Nueva venta" }, { v: "micaja", n: "Mi caja" }, { v: "hoy", n: "Ventas de hoy" }] },
-    { g: "ventas", i: "🧾", n: "Clientes", hijos: [{ v: "entregar", n: "Por entregar", num: POR_ENTREGAR.filter(x => x.faltan).length }, { v: "credito", n: "Pagar crédito" }] },
-    { g: "inv", i: "📦", n: "Inventario", hijos: [{ v: "stock", n: "Stock" }] },
-    { v: "cotizacion", i: "📝", n: "Cotización" }
+    { v: "inicio", i: "home", n: "Inicio" },
+    { g: "caja", i: "wallet", n: "Caja", hijos: [{ v: "venta", n: "Nueva venta" }, { v: "micaja", n: "Mi caja" }, { v: "hoy", n: "Ventas de hoy" }] },
+    { g: "ventas", i: "receipt", n: "Clientes", hijos: [{ v: "entregar", n: "Por entregar", num: POR_ENTREGAR.filter(x => x.faltan).length }, { v: "credito", n: "Pagar crédito" }] },
+    { g: "inv", i: "box", n: "Inventario", hijos: [{ v: "stock", n: "Stock" }] },
+    { v: "cotizacion", i: "note", n: "Cotización" }
   ];
   const admin = [
-    { v: "inicio", i: "🏠", n: "Inicio" },
-    { g: "caja", i: "💵", n: "Caja", hijos: [{ v: "venta", n: "Nueva venta" }, { v: "turnos", n: "Turnos de caja" }, { v: "hoy", n: "Ventas de hoy" }, { v: "anuladas", n: "Ventas anuladas", num: E.anuladas.filter(a => !a.visto).length }] },
-    { g: "ventas", i: "🧾", n: "Clientes", hijos: [{ v: "entregar", n: "Por entregar" }, { v: "credito", n: "Pagar crédito" }] },
-    { g: "inv", i: "📦", n: "Productos", hijos: [{ v: "precios", n: "Productos y precios" }, { v: "stock", n: "Stock y kardex" }] },
-    { g: "compras", i: "🚚", n: "Compras", hijos: [{ v: "compras", n: "Compras" }, { v: "debemos", n: "Le debemos a..." }] },
-    { g: "cuentas", i: "🏦", n: "Cuentas", hijos: [{ v: "plata", n: "Dónde está la plata" }] },
-    { g: "reportes", i: "📊", n: "Reportes", hijos: [{ v: "reportes", n: "Ventas y ganancia" }] },
-    { g: "sunat", i: "🏛️", n: "SUNAT", hijos: [{ v: "sunat", n: "Envíos a SUNAT", num: porEnviar() }] },
-    { v: "cotizacion", i: "📝", n: "Cotización" }
+    { v: "inicio", i: "home", n: "Inicio" },
+    { g: "caja", i: "wallet", n: "Caja", hijos: [{ v: "venta", n: "Nueva venta" }, { v: "turnos", n: "Turnos de caja" }, { v: "hoy", n: "Ventas de hoy" }, { v: "anuladas", n: "Ventas anuladas", num: E.anuladas.filter(a => !a.visto).length }] },
+    { g: "ventas", i: "receipt", n: "Clientes", hijos: [{ v: "entregar", n: "Por entregar" }, { v: "credito", n: "Pagar crédito" }] },
+    { g: "inv", i: "box", n: "Productos", hijos: [{ v: "precios", n: "Productos y precios" }, { v: "stock", n: "Stock y kardex" }] },
+    { g: "compras", i: "truck", n: "Compras", hijos: [{ v: "compras", n: "Compras" }, { v: "debemos", n: "Le debemos a..." }] },
+    { g: "cuentas", i: "bank", n: "Cuentas", hijos: [{ v: "plata", n: "Dónde está la plata" }] },
+    { g: "reportes", i: "chart", n: "Reportes", hijos: [{ v: "reportes", n: "Ventas y ganancia" }] },
+    { g: "sunat", i: "sunat", n: "SUNAT", hijos: [{ v: "sunat", n: "Envíos a SUNAT", num: porEnviar() }] },
+    { v: "cotizacion", i: "note", n: "Cotización" }
   ];
   return esAdmin() ? admin : cajero;
 }
@@ -76,9 +111,9 @@ function menus() {
 function pintarMenu() {
   const num = n => n ? `<span class="num">${n}</span>` : "";
   $("#menu").innerHTML = menus().map(m => m.hijos
-    ? `<li class="${E.grupoAbierto === m.g ? "abierto" : ""}"><button onclick="E.grupoAbierto=E.grupoAbierto==='${m.g}'?null:'${m.g}';pintarMenu()">${m.i} ${m.n}<span class="flecha">▶</span></button>
+    ? `<li class="${E.grupoAbierto === m.g ? "abierto" : ""}"><button onclick="E.grupoAbierto=E.grupoAbierto==='${m.g}'?null:'${m.g}';pintarMenu()">${ic(m.i)} ${m.n}<span class="flecha">${ic("chev")}</span></button>
        <ul>${m.hijos.map(h => `<li><button class="${E.vista === h.v ? "on" : ""}" onclick="ir('${h.v}')">${h.n}${num(h.num)}</button></li>`).join("")}</ul></li>`
-    : `<li><button class="${E.vista === m.v ? "on" : ""}" onclick="ir('${m.v}')">${m.i} ${m.n}</button></li>`).join("");
+    : `<li><button class="${E.vista === m.v ? "on" : ""}" onclick="ir('${m.v}')">${ic(m.i)} ${m.n}</button></li>`).join("");
   const u = USUARIOS[E.rol];
   $("#usuario").innerHTML = `<b>${u.nombre}</b><span>${u.rol}${E.rol === "cajero" ? (E.caja.abierta ? " · caja abierta desde " + E.caja.desde : " · caja cerrada") : ""}</span>`;
   document.querySelectorAll(".rol button").forEach(b => b.classList.toggle("on", b.dataset.rol === E.rol));
@@ -118,12 +153,12 @@ const AYUDAS = {
   sunat: ["Las boletas y facturas electrónicas se envían a SUNAT.", "Verde: aceptada. Amarillo: falta enviar. Use «Subir a SUNAT» (F9)."]
 };
 function encabezado(titulo, desc, v) {
-  return `<div class="encabezado"><div><h1>${titulo}</h1><p>${desc}</p></div><button class="ayuda no-imprimir" onclick="ayuda('${v}')">? Ayuda</button></div>${avisoPedido()}`;
+  return `<div class="encabezado"><div><h1>${titulo}</h1><p>${desc}</p></div><button class="ayuda no-imprimir" onclick="ayuda('${v}')">${ic("help")} Ayuda</button></div>${avisoPedido()}`;
 }
 function ayuda(v) { ventana(`<h2>¿Qué se puede hacer aquí?</h2><ul class="ayuda-texto">${(AYUDAS[v] || []).map(t => `<li>${t}</li>`).join("")}</ul><button class="primario" onclick="cerrar()">Entendido</button>`); }
 function avisoPedido() {
   if (!E.pedido || esAdmin()) return "";
-  return `<div class="aviso" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">💰 El Administrador le pide ${S(E.pedido.monto)} de la caja.
+  return `<div class="aviso" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><span>${ic("coins")} El Administrador le pide ${S(E.pedido.monto)} de la caja.</span>
     <span><button class="primario chico" onclick="responderPedido('todo')">Entregar todo</button> <button class="secundario chico" onclick="responderPedido('no')">No puedo</button></span></div>`;
 }
 
@@ -134,21 +169,21 @@ V.inicio = () => esAdmin() ? inicioAdmin() : inicioCajero();
 function inicioCajero() {
   const pe = POR_ENTREGAR.filter(x => x.faltan).length;
   const bajos = PRODUCTOS.filter(p => p.st < p.min);
-  return encabezado(`Hola, ${USUARIOS.cajero.nombre.split(" ")[0]} 👋`, "Entró como Cajera. Toque lo que pasó, o elija una opción del menú.", "inicio") + `
+  return encabezado(`Hola, ${USUARIOS.cajero.nombre.split(" ")[0]}`, "Entró como Cajera. Toque lo que pasó, o elija una opción del menú.", "inicio") + `
   <div class="botones">
-    <button class="grande" onclick="ir('venta')"><span>🛒</span>Nueva venta<small>Atender a un cliente</small></button>
-    <button class="grande claro" onclick="ir('entregar')"><span>📦</span>Por entregar<small>${pe} clientes con sacos dejados</small></button>
-    <button class="grande claro" onclick="ir('credito')"><span>🤝</span>Pagar crédito<small>Un cliente viene a pagar</small></button>
-    <button class="grande claro" onclick="ir('micaja')"><span>💵</span>Mi caja<small>En el cajón: ${S(efectivoCajon())}</small></button>
-    <button class="grande oro" onclick="ir('stock')"><span>⚖️</span>Ver stock<small>Cuánto queda de cada producto</small></button>
-    <button class="grande oro" onclick="ir('cotizacion')"><span>📝</span>Cotización<small>Precios del día para el cliente</small></button>
+    <button class="grande" onclick="ir('venta')"><span>${ic("cart")}</span>Nueva venta<small>Atender a un cliente</small></button>
+    <button class="grande claro" onclick="ir('entregar')"><span>${ic("box")}</span>Por entregar<small>${pe} clientes con sacos dejados</small></button>
+    <button class="grande claro" onclick="ir('credito')"><span>${ic("hand")}</span>Pagar crédito<small>Un cliente viene a pagar</small></button>
+    <button class="grande claro" onclick="ir('micaja')"><span>${ic("wallet")}</span>Mi caja<small>En el cajón: ${S(efectivoCajon())}</small></button>
+    <button class="grande oro" onclick="ir('stock')"><span>${ic("scale")}</span>Ver stock<small>Cuánto queda de cada producto</small></button>
+    <button class="grande oro" onclick="ir('cotizacion')"><span>${ic("note")}</span>Cotización<small>Precios del día para el cliente</small></button>
   </div>
   <div class="grilla g2">
     <div class="tarjeta"><h2>Mi turno de hoy</h2>
       <div class="fila"><span>Ventas</span><b>${E.ventas.filter(v => !v.anulada).length}</b></div>
       <div class="fila"><span>Vendido</span><b>${S(vendidoHoy())}</b></div>
       <div class="fila"><span>Debe haber en el cajón</span><b>${S(efectivoCajon())}</b></div></div>
-    <div class="tarjeta"><h2>Avisos</h2>${bajos.map(p => `<div class="aviso">⚠️ ${p.n}: quedan ${p.st} ${p.u}</div>`).join("") || `<div class="aviso verde">Todo en orden ✅</div>`}</div>
+    <div class="tarjeta"><h2>Avisos</h2>${bajos.map(p => `<div class="aviso">${ic("alert")} ${p.n}: quedan ${p.st} ${p.u}</div>`).join("") || `<div class="aviso verde">${ic("check")} Todo en orden</div>`}</div>
   </div>`;
 }
 function inicioAdmin() {
@@ -161,7 +196,7 @@ function inicioAdmin() {
   const maxMes = Math.max(...MESES.map(m => m[1]));
   const cajeros = [["Rosa Quispe", hoy], ...POR_CAJERO.slice(1)], maxC = Math.max(...cajeros.map(c => c[1]), 1);
   const maxV = VENDIDOS_MES[0][1];
-  return encabezado(`Hola, ${USUARIOS.admin.nombre.split(" ")[0]} 👋`, "Entró como Administrador. Así va la tienda hoy.", "inicio") + `
+  return encabezado(`Hola, ${USUARIOS.admin.nombre.split(" ")[0]}`, "Entró como Administrador. Así va la tienda hoy.", "inicio") + `
   <div class="tarjeta"><h2>Lo que necesita su atención</h2><div class="cuadros">
     <button class="cuadro ${noVistas ? "rojo" : "verde"}" onclick="ir('anuladas')"><b>${noVistas}</b>Ventas anuladas sin ver</button>
     <button class="cuadro ${vencidos ? "rojo" : "verde"}" onclick="ir('credito')"><b>${vencidos}</b>Créditos vencidos</button>
@@ -177,8 +212,8 @@ function inicioAdmin() {
   </div>
   <div class="grilla g2">
     <div class="tarjeta"><h2>Ventas por día</h2><div class="barras">${dias.map(([d, v], i) => `<div class="${i === dias.length - 1 ? "hoy" : ""}"><small>${v ? (v / 1000).toFixed(1) + "k" : "–"}</small><i style="height:${Math.max(v / max * 150, 3)}px"></i>${d}</div>`).join("")}</div></div>
-    <div class="tarjeta"><h2>Entró y salió plata (miles de S/)</h2><div class="barras">${MESES.map(([m, e, s]) => `<div><div style="display:flex;gap:3px;align-items:flex-end;width:100%;justify-content:center;height:150px"><i style="height:${e / maxMes * 140}px;max-width:22px"></i><i style="height:${s / maxMes * 140}px;max-width:22px;background:var(--error)"></i></div>${m}</div>`).join("")}</div><p style="margin:8px 0 0;font-size:13px;color:var(--suave)">🟩 Entró · 🟥 Salió</p></div>
-    <div class="tarjeta"><h2>Por cajero (hoy)</h2>${cajeros.map(([n, v]) => `<div class="horizontal"><span>${n}${n === "Rosa Quispe" && E.caja.abierta ? " 🟢" : ""}</span><i style="width:${Math.max(v / maxC * 55, 1)}%"></i><em>${S(v)}</em></div>`).join("")}</div>
+    <div class="tarjeta"><h2>Entró y salió plata (miles de S/)</h2><div class="barras">${MESES.map(([m, e, s]) => `<div><div style="display:flex;gap:3px;align-items:flex-end;width:100%;justify-content:center;height:150px"><i style="height:${e / maxMes * 140}px;max-width:22px"></i><i style="height:${s / maxMes * 140}px;max-width:22px;background:var(--error)"></i></div>${m}</div>`).join("")}</div><p style="margin:8px 0 0;font-size:13px;color:var(--suave)"><span class="ley" style="background:var(--hoja)"></span> Entró &nbsp; <span class="ley" style="background:var(--error)"></span> Salió</p></div>
+    <div class="tarjeta"><h2>Por cajero (hoy)</h2>${cajeros.map(([n, v]) => `<div class="horizontal"><span>${n}${n === "Rosa Quispe" && E.caja.abierta ? " <span class='vivo'></span>" : ""}</span><i style="width:${Math.max(v / maxC * 55, 1)}%"></i><em>${S(v)}</em></div>`).join("")}</div>
     <div class="tarjeta"><h2>Lo más vendido del mes</h2>${VENDIDOS_MES.map(([n, v]) => `<div class="horizontal"><span>${n}</span><i style="width:${v / maxV * 50}%"></i><em>${S(v)}</em></div>`).join("")}</div>
   </div>`;
 }
@@ -190,7 +225,7 @@ V.venta = () => {
   return encabezado("Nueva venta", "Escriba el nombre del producto y toque la presentación. El saco va en dorado; lo suelto, en verde.", "venta") + `
   <div class="ventas-tabs">${E.tabs.map((x, i) => `<button class="${i === E.tab ? "on" : ""}" onclick="E.tab=${i};pintar()">Venta ${i + 1}${x.lineas.length ? `<i>(${x.lineas.length})</i>` : ""}</button>`).join("")}</div>
   <div class="venta"><section>
-    <div class="tarjeta"><input class="buscador" id="buscar" placeholder="🔍 ¿Qué producto busca? (ej: urea, semilla, glifosato)" autocomplete="off">
+    <div class="tarjeta"><input class="buscador" id="buscar" placeholder="¿Qué producto busca? (ej: urea, semilla, glifosato)" autocomplete="off">
       <div id="resultados"></div>
       <p class="teclas"><kbd>F1</kbd> <kbd>F2</kbd> <kbd>F3</kbd> precio de la última línea · <kbd>Enter</kbd> con el buscador vacío: cobrar</p></div>
     <div class="tarjeta"><h2>Productos en esta venta</h2>${t.lineas.length ? t.lineas.map((l, k) => lineaHtml(l, k)).join("") : `<p class="vacio">Todavía no hay productos. Búsquelos arriba.</p>`}</div>
@@ -210,7 +245,7 @@ function lineaHtml(l, k) {
     <div><b>${p.n}</b><br><small>${pr.d} · ${S(precio)} c/u</small>
       <div class="precios" style="max-width:280px">${pr.p.map((x, i) => `<button class="${i === l.np ? "on" : ""}" onclick="E.tabs[E.tab].lineas[${k}].np=${i};pintar()">P${i + 1} ${S(x)}</button>`).join("")}</div></div>
     <div class="cant"><button onclick="cambiarCant(${k},-1)">−</button>${l.q}<button onclick="cambiarCant(${k},1)">+</button></div>
-    <b>${S(precio * l.q)}</b><button class="quitar" title="Quitar" onclick="E.tabs[E.tab].lineas.splice(${k},1);pintar()">✕</button></div>`;
+    <b>${S(precio * l.q)}</b><button class="quitar" title="Quitar" onclick="E.tabs[E.tab].lineas.splice(${k},1);pintar()">${ic("x")}</button></div>`;
 }
 const totalVenta = t => t.lineas.reduce((s, l) => s + prod(l.pid).pres[l.pi].p[l.np] * l.q, 0);
 const usado = pid => E.tabs.flatMap(t => t.lineas).filter(l => l.pid === pid).reduce((s, l) => s + l.q * prod(pid).pres[l.pi].k, 0);
@@ -245,10 +280,10 @@ function pasoCobro() {
   const c = E.cobro, total = totalVenta(E.tabs[E.tab]);
   const barra = `<div class="pasos">${[1, 2, 3].map(i => `<div class="${i <= c.paso ? "on" : ""}"></div>`).join("")}</div>`;
   if (c.paso === 1) return ventana(`${barra}<h2>1. ¿Quién compra?</h2>
-    <div class="opciones"><button class="${!c.cliente ? "on" : ""}" onclick="E.cobro.cliente=null;E.cobro.doc='';pasoCobro()">👤 Cliente varios<small>Boleta sin nombre</small></button>
-      <button class="${c.cliente ? "on" : ""}" onclick="document.getElementById('doc').focus()">🪪 Con DNI o RUC<small>Para crédito, factura o dejar sacos</small></button></div>
+    <div class="opciones"><button class="${!c.cliente ? "on" : ""}" onclick="E.cobro.cliente=null;E.cobro.doc='';pasoCobro()">${ic("user")} Cliente varios<small>Boleta sin nombre</small></button>
+      <button class="${c.cliente ? "on" : ""}" onclick="document.getElementById('doc').focus()">${ic("id")} Con DNI o RUC<small>Para crédito, factura o dejar sacos</small></button></div>
     <div class="campo"><label for="doc">DNI (8 números) o RUC (11 números)</label><input id="doc" inputmode="numeric" maxlength="11" value="${c.doc}" placeholder="Ej: 45128763" oninput="buscarCliente(this.value)">
-      <small id="docinfo">${c.cliente ? `✅ ${esc(c.cliente.n)}` : "Pruebe 45128763, 70214598 o 20601234567"}</small></div>
+      <small id="docinfo">${c.cliente ? `${ic("check")} ${esc(c.cliente.n)}` : "Pruebe 45128763, 70214598 o 20601234567"}</small></div>
     <div class="fila-botones"><button class="secundario" onclick="cerrar()">Cancelar</button><button class="primario" style="flex:1" onclick="E.cobro.paso=2;pasoCobro()">Siguiente →</button></div>`);
   if (c.paso === 2) {
     const puedeCredito = c.cliente && c.cliente.tope > 0;
@@ -256,8 +291,8 @@ function pasoCobro() {
     const motivo = !c.cliente ? "Elija un cliente con DNI" : !c.cliente.tope ? "Este cliente no tiene crédito" : vencido(c.cliente) ? "Tiene una deuda vencida" : libreCredito < total ? `Solo le quedan ${S(libreCredito)}` : "";
     const vuelto = (+c.recibe || 0) - total;
     return ventana(`${barra}<h2>2. ¿Cómo paga?</h2><div class="total-grande"><span>Total a cobrar</span><span>${S(total)}</span></div>
-      <div class="opciones">${[["Efectivo", "💵", ""], ["Yape", "📱", ""], ["Tarjeta", "💳", ""], ["Crédito", "🤝", motivo]].map(([p, i, m]) =>
-        `<button class="${c.pago === p ? "on" : ""}" ${m ? "disabled style='opacity:.55'" : ""} onclick="E.cobro.pago='${p}';pasoCobro()">${i} ${p}<small>${m || (p === "Crédito" ? "Le quedan " + S(libreCredito) : "&nbsp;")}</small></button>`).join("")}</div>
+      <div class="opciones">${[["Efectivo", "cash", ""], ["Yape", "phone", ""], ["Tarjeta", "card", ""], ["Crédito", "hand", motivo]].map(([p, i, m]) =>
+        `<button class="${c.pago === p ? "on" : ""}" ${m ? "disabled style='opacity:.55'" : ""} onclick="E.cobro.pago='${p}';pasoCobro()">${ic(i)} ${p}<small>${m || (p === "Crédito" ? "Le quedan " + S(libreCredito) : "&nbsp;")}</small></button>`).join("")}</div>
       ${c.pago === "Efectivo" ? `<div class="campo"><label for="recibe">¿Con cuánto paga?</label><input id="recibe" inputmode="decimal" value="${c.recibe}" placeholder="${Math.ceil(total / 10) * 10}" oninput="E.cobro.recibe=this.value;document.getElementById('vuelto').innerHTML=vueltoHtml()"></div><div id="vuelto">${vueltoHtml()}</div>` : ""}
       ${c.pago === "Crédito" && c.cliente ? `<div class="aviso">Vence en 30 días. Se pedirá la clave del cliente en el sistema real.</div>` : ""}
       <div class="fila-botones"><button class="secundario" onclick="E.cobro.paso=1;pasoCobro()">← Atrás</button><button class="primario" style="flex:1" onclick="siguientePago()">Siguiente →</button></div>`);
@@ -267,8 +302,8 @@ function pasoCobro() {
     ${sacos.length && c.cliente ? `<p>Si el cliente deja sacos para recoger después, indique cuántos deja. Quedan en «Por entregar» con su clave.</p>
       ${sacos.map(({ l, k }) => `<div class="fila"><span>${prod(l.pid).n} · ${prod(l.pid).pres[l.pi].d} (compra ${l.q})</span>
         <span class="cant"><button onclick="dejar(${k},-1)">−</button>Deja ${c.deja[k] || 0}<button onclick="dejar(${k},1,${l.q})">+</button></span></div>`).join("")}`
-    : `<div class="aviso verde">✅ Se lleva todo ahora.</div>${sacos.length ? `<p class="pista">Para dejar sacos por entregar, el cliente debe tener DNI o RUC (paso 1).</p>` : ""}`}
-    <div class="fila-botones"><button class="secundario" onclick="E.cobro.paso=2;pasoCobro()">← Atrás</button><button class="primario" style="flex:1" onclick="confirmarVenta()">✔ Cobrar ${S(total)}</button></div>`);
+    : `<div class="aviso verde">${ic("check")} Se lleva todo ahora.</div>${sacos.length ? `<p class="pista">Para dejar sacos por entregar, el cliente debe tener DNI o RUC (paso 1).</p>` : ""}`}
+    <div class="fila-botones"><button class="secundario" onclick="E.cobro.paso=2;pasoCobro()">← Atrás</button><button class="primario" style="flex:1" onclick="confirmarVenta()">Cobrar ${S(total)}</button></div>`);
 }
 function vueltoHtml() {
   const total = totalVenta(E.tabs[E.tab]), r = +E.cobro.recibe || 0;
@@ -284,12 +319,12 @@ function dejar(k, d, max) { const c = E.cobro; c.deja[k] = Math.max(0, Math.min(
 function buscarCliente(v) {
   E.cobro.doc = v.replace(/\D/g, "");
   const c = CLIENTES.find(x => x.doc === E.cobro.doc), info = $("#docinfo");
-  if (c) { E.cobro.cliente = c; info.innerHTML = `✅ ${esc(c.n)}${deudaDe(c) ? ` · debe ${S(deudaDe(c))}` : ""}${vencido(c) ? " · <b style='color:var(--error)'>deuda vencida</b>" : ""}`; return; }
+  if (c) { E.cobro.cliente = c; info.innerHTML = `${ic("check")} ${esc(c.n)}${deudaDe(c) ? ` · debe ${S(deudaDe(c))}` : ""}${vencido(c) ? " · <b style='color:var(--error)'>deuda vencida</b>" : ""}`; return; }
   if (E.cobro.doc.length === 8 || E.cobro.doc.length === 11) {
     info.textContent = "Consultando RENIEC / SUNAT…";
     setTimeout(() => {
       const nuevo = { doc: E.cobro.doc, n: E.cobro.doc.length === 11 ? "Agropecuaria San Martín S.A.C." : "Ana Lucía Fernández Rojas", cel: "", tope: 0, clave: "123456", deudas: [] };
-      CLIENTES.push(nuevo); E.cobro.cliente = nuevo; info.innerHTML = `✅ ${nuevo.n} <i>(nuevo, traído de ${nuevo.doc.length === 11 ? "SUNAT" : "RENIEC"})</i>`;
+      CLIENTES.push(nuevo); E.cobro.cliente = nuevo; info.innerHTML = `${ic("check")} ${nuevo.n} <i>(nuevo, traído de ${nuevo.doc.length === 11 ? "SUNAT" : "RENIEC"})</i>`;
     }, 700);
   } else { E.cobro.cliente = null; info.textContent = "Pruebe 45128763, 70214598 o 20601234567"; }
 }
@@ -323,7 +358,7 @@ function verTicket(v) {
     <div class="r"><span>Pagó con</span><span>${v.pago}</span></div>${v.pago === "Efectivo" && v.recibe ? `<div class="r"><span>Recibido</span><span>${S(v.recibe)}</span></div><div class="r"><span>Vuelto</span><span>${S(v.recibe - v.total)}</span></div>` : ""}
     ${dejo.length ? `<hr><div class="c"><b>DEJA PARA RECOGER</b></div>${dejo.map(x => `<div>${x.faltan} x ${x.d} ${esc(prod(x.pid).n)}</div>`).join("")}` : ""}
     <hr><div class="qr"></div><div class="c">Representación impresa de la<br>${v.b.startsWith("F") ? "factura" : "boleta"} electrónica · DEMO<br>sin validez tributaria<br>Atendió: ${esc(v.quien)}</div></div>
-    <div class="fila-botones"><button class="secundario" onclick="window.print()">🖨️ Imprimir</button><button class="primario" style="flex:1" onclick="cerrar()">Listo, siguiente cliente</button></div>`);
+    <div class="fila-botones"><button class="secundario" onclick="window.print()">${ic("printer")} Imprimir</button><button class="primario" style="flex:1" onclick="cerrar()">Listo, siguiente cliente</button></div>`);
 }
 
 // ----- Mi caja -----
@@ -331,13 +366,13 @@ V.micaja = () => {
   const c = E.caja, entregado = c.entregas.reduce((s, e) => s + e.monto, 0);
   if (!c.abierta) return encabezado("Mi caja", "Su caja está cerrada.", "micaja") + `<div class="tarjeta" style="text-align:center"><p>Para vender, primero abra la caja con el fondo de ${S(300)}.</p><button class="primario enorme" style="max-width:360px" onclick="abrirCaja()">Abrir caja</button></div>`;
   return encabezado("Mi caja", `Caja abierta desde las ${c.desde}. Lo que debe haber en el cajón, sin hacer cuentas.`, "micaja") + `
-  <div class="grilla g2"><div class="tarjeta"><h2>💵 Efectivo en el cajón</h2>
+  <div class="grilla g2"><div class="tarjeta"><h2>${ic("cash")} Efectivo en el cajón</h2>
     <div class="fila"><span>Fondo para dar cambio <small>(no se entrega)</small></span><b>${S(c.fondo)}</b></div>
     <div class="fila"><span>Ventas en efectivo</span><b class="entra">+ ${S(c.efectivo)}</b></div>
     <div class="fila"><span>Entregué al Administrador</span><b class="sale">− ${S(entregado)}</b></div>
     <div class="fila total"><span>Debe haber</span><span>${S(efectivoCajon())}</span></div>
     <div class="fila-botones"><button class="secundario" onclick="entregarDinero()">Entregué dinero</button><button class="primario" onclick="cerrarCaja(1)">Cerrar caja</button></div></div>
-  <div class="tarjeta"><h2>📱 Lo que no está en el cajón</h2>
+  <div class="tarjeta"><h2>${ic("phone")} Lo que no está en el cajón</h2>
     <div class="fila"><span>Yape</span><b>${S(c.yape)}</b></div><div class="fila"><span>Tarjeta</span><b>${S(c.tarjeta)}</b></div>
     <div class="fila"><span>Al crédito (por cobrar)</span><b>${S(c.credito)}</b></div><div class="fila total"><span>Vendí en total</span><span>${S(vendidoHoy())}</span></div></div></div>
   ${c.entregas.length ? `<div class="tarjeta"><h2>Entregas de dinero</h2><table><tr><th>Hora</th><th>A quién</th><th>Nota</th><th class="n">Monto</th></tr>${c.entregas.map(e => `<tr><td>${e.h}</td><td>${e.a}</td><td>${esc(e.nota)}</td><td class="n"><b>${S(e.monto)}</b></td></tr>`).join("")}</table></div>` : ""}`;
@@ -409,7 +444,7 @@ V.entregar = () => {
   return encabezado("Por entregar", "Clientes que pagaron y dejaron sacos para recoger después.", "entregar") + `
   <div class="tarjeta">${lista.length ? `<table><tr><th>Cliente</th><th>Producto</th><th class="n">Falta entregar</th><th>Comprobante</th><th>Desde</th><th></th></tr>
   ${lista.map(({ x, i }) => `<tr><td><b>${esc(x.cliente)}</b></td><td>${prod(x.pid).n}<br><small>${x.d}</small></td><td class="n"><span class="etq bajo">${x.faltan}</span></td><td>${x.b}</td><td>${x.f}</td><td class="n"><button class="primario chico" onclick="entregar(${i})">Entregar</button></td></tr>`).join("")}</table>`
-  : `<p class="vacio">No hay nada por entregar. ✅</p>`}</div>`;
+  : `<p class="vacio">No hay nada por entregar.</p>`}</div>`;
 };
 function entregar(i, paso) {
   const x = POR_ENTREGAR[i], c = CLIENTES.find(c => c.doc === x.doc);
@@ -421,7 +456,7 @@ function entregar(i, paso) {
   if ($("#clave").value !== (c?.clave || "123456")) return toast("La clave no es correcta", true);
   if (!n || n < 1 || n > x.faltan) return toast(`Puede entregar de 1 a ${x.faltan}`, true);
   x.faltan -= n; cerrar(); pintar();
-  toast(x.faltan ? `Entregados ${n}. Le faltan ${x.faltan}.` : "Ya se le entregó todo ✅");
+  toast(x.faltan ? `Entregados ${n}. Le faltan ${x.faltan}.` : "Ya se le entregó todo");
 }
 
 // ----- Pagar crédito -----
@@ -430,7 +465,7 @@ V.credito = () => {
   return encabezado("Pagar crédito", "Clientes que deben. Lo que paguen se aplica primero a la boleta más antigua.", "credito") + `
   <div class="tarjeta">${lista.length ? `<table><tr><th>Cliente</th><th>Documento</th><th class="n">Debe</th><th class="n">Tope</th><th>Estado</th><th></th></tr>
   ${lista.map(c => `<tr class="${vencido(c) ? "rojo" : ""}"><td><b>${esc(c.n)}</b></td><td>${c.doc}</td><td class="n"><b>${S(deudaDe(c))}</b></td><td class="n">${S(c.tope)}</td>
-    <td>${vencido(c) ? `<span class="etq cero">Vencido · no puede sacar más</span>` : `<span class="etq ok">Al día</span>`}</td><td class="n"><button class="primario chico" onclick="abonar('${c.doc}')">Recibir pago</button></td></tr>`).join("")}</table>` : `<p class="vacio">Nadie debe. ✅</p>`}</div>`;
+    <td>${vencido(c) ? `<span class="etq cero">Vencido · no puede sacar más</span>` : `<span class="etq ok">Al día</span>`}</td><td class="n"><button class="primario chico" onclick="abonar('${c.doc}')">Recibir pago</button></td></tr>`).join("")}</table>` : `<p class="vacio">Nadie debe.</p>`}</div>`;
 };
 function abonar(doc, paso) {
   const c = CLIENTES.find(x => x.doc === doc), deuda = deudaDe(c);
@@ -444,7 +479,7 @@ function abonar(doc, paso) {
   const pagado = m;
   for (const d of c.deudas) { const r = Math.min(d.monto - d.pagado, m); d.pagado += r; m -= r; if (d.pagado >= d.monto) d.vencida = false; if (!m) break; }
   if (!esAdmin()) E.caja.efectivo += pagado; else CUENTAS[0].s += pagado;
-  cerrar(); pintar(); toast(`Pago de ${S(pagado)} recibido. ${deudaDe(c) ? "Aún debe " + S(deudaDe(c)) : "Ya no debe nada ✅"}`);
+  cerrar(); pintar(); toast(`Pago de ${S(pagado)} recibido. ${deudaDe(c) ? "Aún debe " + S(deudaDe(c)) : "Ya no debe nada"}`);
 }
 
 // ----- Stock -----
@@ -466,10 +501,10 @@ let COT = [];
 V.cotizacion = () => {
   const total = COT.reduce((s, l) => s + l.q * prod(l.pid).pres[l.pi].p[0], 0);
   return encabezado("Cotización", "Precios del día para el cliente. Imprímala o guárdela en PDF.", "cotizacion") + `
-  <div class="grilla g2"><div class="tarjeta no-imprimir"><h2>Agregar productos</h2><input class="buscador" id="cotbuscar" placeholder="🔍 Buscar producto" oninput="buscarCot()"><div id="cotres"></div></div>
-  <div class="tarjeta"><div class="c" style="text-align:center"><b style="font-stretch:125%;font-size:20px">🌾 AGROCAJA DEMO</b><br><small>Cotización · ${new Date().toLocaleDateString("es-PE")} · válida hasta hoy</small></div>
-    ${COT.length ? `<table style="margin-top:10px"><tr><th>Producto</th><th class="n">Cant.</th><th class="n">Precio</th><th class="n">Importe</th><th class="no-imprimir"></th></tr>${COT.map((l, k) => { const pr = prod(l.pid).pres[l.pi]; return `<tr><td>${prod(l.pid).n}<br><small>${pr.d}</small></td><td class="n">${l.q}</td><td class="n">${S(pr.p[0])}</td><td class="n">${S(l.q * pr.p[0])}</td><td class="n no-imprimir"><button class="quitar" onclick="COT.splice(${k},1);pintar()">✕</button></td></tr>`; }).join("")}</table>
-      <div class="fila total"><span>Total</span><span>${S(total)}</span></div><div class="fila-botones no-imprimir"><button class="primario" onclick="window.print()">🖨️ Imprimir / PDF</button><button class="secundario" onclick="toast('En el sistema real baja un Excel con logo')">📥 Excel</button></div>`
+  <div class="grilla g2"><div class="tarjeta no-imprimir"><h2>Agregar productos</h2><input class="buscador" id="cotbuscar" placeholder="Buscar producto" oninput="buscarCot()"><div id="cotres"></div></div>
+  <div class="tarjeta"><div class="c" style="text-align:center"><b style="font-stretch:125%;font-size:20px">AGROCAJA DEMO</b><br><small>Cotización · ${new Date().toLocaleDateString("es-PE")} · válida hasta hoy</small></div>
+    ${COT.length ? `<table style="margin-top:10px"><tr><th>Producto</th><th class="n">Cant.</th><th class="n">Precio</th><th class="n">Importe</th><th class="no-imprimir"></th></tr>${COT.map((l, k) => { const pr = prod(l.pid).pres[l.pi]; return `<tr><td>${prod(l.pid).n}<br><small>${pr.d}</small></td><td class="n">${l.q}</td><td class="n">${S(pr.p[0])}</td><td class="n">${S(l.q * pr.p[0])}</td><td class="n no-imprimir"><button class="quitar" onclick="COT.splice(${k},1);pintar()">${ic("x")}</button></td></tr>`; }).join("")}</table>
+      <div class="fila total"><span>Total</span><span>${S(total)}</span></div><div class="fila-botones no-imprimir"><button class="primario" onclick="window.print()">${ic("printer")} Imprimir / PDF</button><button class="secundario" onclick="toast('En el sistema real baja un Excel con logo')">${ic("download")} Excel</button></div>`
     : `<p class="vacio">Agregue productos desde la izquierda.</p>`}</div></div>`;
 };
 function buscarCot() {
@@ -480,8 +515,8 @@ function cotAgregar(pid, pi) { const l = COT.find(l => l.pid === pid && l.pi ===
 
 // ----- Administrador: turnos, anuladas, precios, compras, cuentas, reportes, SUNAT -----
 V.turnos = () => encabezado("Turnos de caja", "Cada cierre con lo que debía haber y lo que se contó.", "turnos") + `
-  <div class="tarjeta"><h2>Caja abierta ahora</h2>${E.caja.abierta ? `<div class="fila"><span>🟢 ${USUARIOS.cajero.nombre} · desde ${E.caja.desde}</span><b>En el cajón: ${S(efectivoCajon())}</b></div>
-    ${E.pedido ? `<div class="aviso" style="margin-top:10px">Le pidió ${S(E.pedido.monto)}. Esperando respuesta… (cambie a Cajera para responder)</div>` : `<div class="fila-botones"><button class="primario" onclick="pedirDinero()">💰 Pedir dinero a ${USUARIOS.cajero.nombre.split(" ")[0]}</button></div>`}`
+  <div class="tarjeta"><h2>Caja abierta ahora</h2>${E.caja.abierta ? `<div class="fila"><span><span class="vivo"></span> ${USUARIOS.cajero.nombre} · desde ${E.caja.desde}</span><b>En el cajón: ${S(efectivoCajon())}</b></div>
+    ${E.pedido ? `<div class="aviso" style="margin-top:10px">Le pidió ${S(E.pedido.monto)}. Esperando respuesta… (cambie a Cajera para responder)</div>` : `<div class="fila-botones"><button class="primario" onclick="pedirDinero()">${ic("coins")} Pedir dinero a ${USUARIOS.cajero.nombre.split(" ")[0]}</button></div>`}`
     : `<p class="vacio">No hay cajas abiertas.</p>`}</div>
   <div class="tarjeta"><h2>Cierres</h2><table><tr><th>Cajero</th><th>Día</th><th>Horario</th><th class="n">Debía haber</th><th class="n">Contó</th><th>Resultado</th></tr>
   ${TURNOS.map(t => { const d = t.contado - t.esperado; return `<tr class="${d < 0 ? "rojo" : ""}"><td><b>${t.cajero}</b></td><td>${t.f}</td><td>${t.abre} – ${t.cierra}</td><td class="n">${S(t.esperado)}</td><td class="n">${S(t.contado)}</td><td>${d === 0 ? `<span class="etq ok">Cuadra</span>` : d > 0 ? `<span class="etq bajo">Sobró ${S(d)}</span>` : `<span class="etq cero">Faltó ${S(-d)}</span>`}</td></tr>`; }).join("")}</table></div>`;
@@ -492,7 +527,7 @@ function pedirDinero() {
 }
 V.anuladas = () => encabezado("Ventas anuladas", "Salen en rojo hasta que usted las marque como vistas.", "anuladas") + `
   <div class="tarjeta">${E.anuladas.length ? `<table><tr><th>Comprobante</th><th>Hora</th><th>Quién anuló</th><th>Motivo</th><th class="n">Total</th><th></th></tr>
-  ${E.anuladas.map((a, i) => `<tr class="${a.visto ? "" : "rojo"}"><td><b>${a.b}</b></td><td>${a.h}</td><td>${a.quien}</td><td>${esc(a.motivo)}</td><td class="n">${S(a.total)}</td><td class="n">${a.visto ? "✔ Visto" : `<button class="secundario chico" onclick="E.anuladas[${i}].visto=true;pintar()">Visto</button>`}</td></tr>`).join("")}</table>`
+  ${E.anuladas.map((a, i) => `<tr class="${a.visto ? "" : "rojo"}"><td><b>${a.b}</b></td><td>${a.h}</td><td>${a.quien}</td><td>${esc(a.motivo)}</td><td class="n">${S(a.total)}</td><td class="n">${a.visto ? "Visto" : `<button class="secundario chico" onclick="E.anuladas[${i}].visto=true;pintar()">Visto</button>`}</td></tr>`).join("")}</table>`
   : `<p class="vacio">No hay ventas anuladas. Pruebe anular una en «Ventas de hoy».</p>`}</div>`;
 V.precios = () => encabezado("Productos y precios", "Precio 1, 2 y 3 de la presentación principal. El sistema no deja vender por debajo del costo.", "precios") + `
   <div class="tarjeta"><table><tr><th>Producto</th><th>Presentación</th><th class="n">Costo</th><th>Precio 1</th><th>Precio 2</th><th>Precio 3</th><th class="n">Ganancia P1</th><th></th></tr>
@@ -507,7 +542,7 @@ function guardarPrecio(id) {
   pr.p = v; pintar(); toast(`Precios de ${p.n} guardados`);
 }
 V.compras = () => encabezado("Compras", "Al recibir mercadería el stock sube y el costo promedio se recalcula solo.", "compras") + `
-  <div class="fila-botones" style="margin:0 0 16px"><button class="primario" onclick="recibir()">🚚 Recibir mercadería</button></div>
+  <div class="fila-botones" style="margin:0 0 16px"><button class="primario" onclick="recibir()">${ic("truck")} Recibir mercadería</button></div>
   <div class="tarjeta"><table><tr><th>N.°</th><th>Proveedor</th><th>Fecha</th><th>Qué llegó</th><th class="n">Total</th><th class="n">Debemos</th></tr>
   ${COMPRAS.map(c => `<tr><td><b>${c.n}</b></td><td>${c.prov}</td><td>${c.f}</td><td>${c.items}</td><td class="n">${S(c.total)}</td><td class="n">${c.total - c.pagado ? `<span class="etq bajo">${S(c.total - c.pagado)}</span>` : `<span class="etq ok">Pagado</span>`}</td></tr>`).join("")}</table></div>`;
 function recibir(paso) {
@@ -528,7 +563,7 @@ function recibir(paso) {
 V.debemos = () => {
   const lista = COMPRAS.filter(c => c.total > c.pagado);
   return encabezado("Le debemos a...", "Lo que la tienda debe a cada proveedor.", "debemos") + `<div class="tarjeta">${lista.length ? `<table><tr><th>Proveedor</th><th>Compra</th><th class="n">Total</th><th class="n">Pagado</th><th class="n">Falta</th><th></th></tr>
-  ${lista.map(c => `<tr><td><b>${c.prov}</b></td><td>${c.n} · ${c.f}</td><td class="n">${S(c.total)}</td><td class="n">${S(c.pagado)}</td><td class="n"><b>${S(c.total - c.pagado)}</b></td><td class="n"><button class="primario chico" onclick="pagarProveedor('${c.n}')">Pagar</button></td></tr>`).join("")}</table>` : `<p class="vacio">No le debemos a nadie. ✅</p>`}</div>`;
+  ${lista.map(c => `<tr><td><b>${c.prov}</b></td><td>${c.n} · ${c.f}</td><td class="n">${S(c.total)}</td><td class="n">${S(c.pagado)}</td><td class="n"><b>${S(c.total - c.pagado)}</b></td><td class="n"><button class="primario chico" onclick="pagarProveedor('${c.n}')">Pagar</button></td></tr>`).join("")}</table>` : `<p class="vacio">No le debemos a nadie.</p>`}</div>`;
 };
 function pagarProveedor(n) {
   const c = COMPRAS.find(x => x.n === n), falta = c.total - c.pagado, cta = CUENTAS[2];
@@ -537,8 +572,8 @@ function pagarProveedor(n) {
   pintar(); toast(`Pagado ${S(falta)} desde ${cta.n}`);
 }
 V.plata = () => encabezado("Dónde está la plata", "Cada sol de la tienda y dónde está. Los movimientos no se pueden editar.", "plata") + `
-  <div class="grilla g4" style="margin-bottom:18px">${CUENTAS.map(c => `<div class="kpi"><small>${c.icono} ${c.n}</small><b>${c.usd ? "US$ " + c.s.toLocaleString("es-PE", { minimumFractionDigits: 2 }) : S(c.s)}</b></div>`).join("")}
-  ${E.caja.abierta ? `<div class="kpi" style="background:var(--hoja-suave)"><small>💵 En la caja de ${USUARIOS.cajero.nombre.split(" ")[0]}</small><b>${S(efectivoCajon())}</b></div>` : ""}</div>
+  <div class="grilla g4" style="margin-bottom:18px">${CUENTAS.map(c => `<div class="kpi"><small>${ic(c.icono)} ${c.n}</small><b>${c.usd ? "US$ " + c.s.toLocaleString("es-PE", { minimumFractionDigits: 2 }) : S(c.s)}</b></div>`).join("")}
+  ${E.caja.abierta ? `<div class="kpi" style="background:var(--hoja-suave)"><small>${ic("cash")} En la caja de ${USUARIOS.cajero.nombre.split(" ")[0]}</small><b>${S(efectivoCajon())}</b></div>` : ""}</div>
   <div class="fila-botones" style="margin:0 0 16px"><button class="primario" onclick="gasto()">− Registrar un gasto</button></div>
   <div class="tarjeta"><h2>Movimientos</h2><table><tr><th>Cuándo</th><th>Qué pasó</th><th>Cuenta</th><th class="n">Monto</th></tr>
   ${MOVIMIENTOS.map(m => `<tr><td>${m.f}</td><td>${esc(m.t)}</td><td>${m.c}</td><td class="n ${m.q > 0 ? "entra" : "sale"}">${m.q > 0 ? "+" : "−"} ${S(Math.abs(m.q))}</td></tr>`).join("")}</table></div>`;
@@ -563,9 +598,9 @@ V.reportes = () => {
     <h2 style="margin-top:18px">Lo más vendido hoy</h2>${top.length ? top.map(([n, v]) => `<div class="horizontal"><span>${n}</span><i style="width:${v / maxT * 45}%"></i><em>${S(v)}</em></div>`).join("") : `<p class="vacio">Todavía nada.</p>`}</div></div>`;
 };
 V.sunat = () => encabezado("Envíos a SUNAT", "Boletas y facturas electrónicas. Verde: aceptada por SUNAT. Amarillo: falta enviar.", "sunat") + `
-  <div class="fila-botones" style="margin:0 0 16px"><button class="primario" onclick="subirSunat()" ${porEnviar() ? "" : "disabled"}>⬆ Subir a SUNAT (F9)</button></div>
+  <div class="fila-botones" style="margin:0 0 16px"><button class="primario" onclick="subirSunat()" ${porEnviar() ? "" : "disabled"}>${ic("upload")} Subir a SUNAT (F9)</button></div>
   <div class="tarjeta">${E.sunat.length ? `<table><tr><th>Comprobante</th><th>Tipo</th><th>Cliente</th><th class="n">Total</th><th>Estado</th></tr>
-  ${E.sunat.map(s => `<tr><td><b>${s.b}</b></td><td>${s.tipo}</td><td>${esc(s.cliente)}</td><td class="n">${S(s.total)}</td><td><span class="etq ${s.estado === "Aceptado" ? "ok" : s.estado === "Anulada" ? "cero" : s.estado === "Enviando…" ? "azul" : "bajo"}">${s.estado === "Aceptado" ? "✔ Aceptado · CDR recibido" : s.estado}</span></td></tr>`).join("")}</table>`
+  ${E.sunat.map(s => `<tr><td><b>${s.b}</b></td><td>${s.tipo}</td><td>${esc(s.cliente)}</td><td class="n">${S(s.total)}</td><td><span class="etq ${s.estado === "Aceptado" ? "ok" : s.estado === "Anulada" ? "cero" : s.estado === "Enviando…" ? "azul" : "bajo"}">${s.estado === "Aceptado" ? "Aceptado · CDR recibido" : s.estado}</span></td></tr>`).join("")}</table>`
   : `<p class="vacio">Todavía no hay comprobantes hoy. Venda algo y vuelva aquí.</p>`}</div>`;
 function subirSunat() {
   const pend = E.sunat.filter(s => s.estado === "Por enviar" || s.estado === "Baja por enviar");

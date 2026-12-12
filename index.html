@@ -5,20 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AgroCaja · Demo de sistema POS para agrotiendas</title>
 <meta name="description" content="Demo interactiva de un sistema de caja, inventario y facturación electrónica para tiendas agropecuarias.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌾</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%230E5A21'/><path d='M50 82V30' stroke='%23F2B100' stroke-width='7' stroke-linecap='round'/><g fill='%23F2B100'><ellipse cx='50' cy='24' rx='6' ry='10'/><ellipse cx='40' cy='40' rx='5' ry='9' transform='rotate(-28 40 40)'/><ellipse cx='60' cy='40' rx='5' ry='9' transform='rotate(28 60 40)'/><ellipse cx='40' cy='56' rx='5' ry='9' transform='rotate(-28 40 56)'/><ellipse cx='60' cy='56' rx='5' ry='9' transform='rotate(28 60 56)'/></g></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
 <div class="franja">
-  <span>🌱 Demo con datos ficticios: nada se guarda al recargar.</span>
+  <span>Demo con datos ficticios · nada se guarda al recargar</span>
   <span>Ver como:</span>
-  <div class="rol"><button data-rol="cajero" class="on">👩 Cajera</button><button data-rol="admin">👔 Administrador</button></div>
+  <div class="rol"><button data-rol="cajero" class="on"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg> Cajera</button><button data-rol="admin"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2M2 13h20"/></svg> Administrador</button></div>
 </div>
 <div class="marco">
   <aside class="barra">
-    <div class="logo">🌾</div>
+    <svg class="logo" viewBox="0 0 120 120" aria-label="AgroCaja"><circle cx="60" cy="60" r="58" fill="#fff"/><circle cx="60" cy="60" r="50" fill="#E9F4EA"/>
+      <g stroke="#0E5A21" stroke-width="3.5" stroke-linecap="round" fill="none"><path d="M60 96V38"/><path d="M60 96c-2-14-10-24-22-30"/><path d="M60 96c2-14 10-24 22-30"/></g>
+      <g fill="#F2B100"><ellipse cx="60" cy="32" rx="5" ry="9"/><ellipse cx="51" cy="44" rx="4.5" ry="8.5" transform="rotate(-28 51 44)"/><ellipse cx="69" cy="44" rx="4.5" ry="8.5" transform="rotate(28 69 44)"/><ellipse cx="50" cy="58" rx="4.5" ry="8.5" transform="rotate(-28 50 58)"/><ellipse cx="70" cy="58" rx="4.5" ry="8.5" transform="rotate(28 70 58)"/><ellipse cx="51" cy="72" rx="4.5" ry="8" transform="rotate(-28 51 72)"/><ellipse cx="69" cy="72" rx="4.5" ry="8" transform="rotate(28 69 72)"/></g>
+      <path d="M38 66c6 0 12 3 14 9M82 66c-6 0-12 3-14 9" stroke="#78BE21" stroke-width="3" stroke-linecap="round" fill="none"/></svg>
     <div class="marca"><b>AGROCAJA</b><small>Sistema para agrotiendas</small></div>
     <nav><ul class="menu" id="menu"></ul></nav>
     <div class="usuario" id="usuario"></div>
