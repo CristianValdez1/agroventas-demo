@@ -4,7 +4,13 @@ Sistema de **caja, inventario y facturación electrónica** hecho a la medida de
 
 > *Point-of-sale, inventory and Peruvian e-invoicing (SUNAT) system for an agricultural supply store. In daily production use.*
 
-**[▶ Probar la demo](https://cristianvaldez1.github.io/agroventas-demo/)** — pantalla de venta con datos ficticios, funciona en el navegador.
+**[▶ Probar la demo](https://agroventas-demo.netlify.app/)**: funciona en el navegador, con datos ficticios.
+
+En la demo puedes **cambiar entre Cajera y Administrador** (arriba) y ver las dos caras del sistema:
+- **Cajera:** vende (Venta 1–4, precios P1/P2/P3, cobro en 3 pasos, vuelto, ticket con QR y total en letras), deja sacos por entregar, recibe pagos de crédito, cierra su caja y responde los pedidos de dinero.
+- **Administrador:** tablero de la tienda, ventas anuladas en rojo, turnos de caja con faltó/sobró, precios que no bajan del costo, compras con costo promedio, "Dónde está la plata", reportes y envío a SUNAT.
+
+Prueba esto: vende algo como Cajera, anúlalo y cambia a Administrador.
 
 > ℹ️ Este repositorio es una **muestra pública**. El código completo es privado porque pertenece a un cliente. Aquí está la idea, la arquitectura y una demo interactiva.
 
