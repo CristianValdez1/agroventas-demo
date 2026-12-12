@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgroCaja · Demo de sistema POS para agrotiendas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --hoja:#0E5A21;--hoja-osc:#0A4418;--lima:#78BE21;--oro:#F2B100;--oro-suave:#FFF1C7;--oro-texto:#4A3600;
+  --hoja-suave:#E9F4EA;--lima-suave:#E6F3D3;--lima-texto:#24400A;--fondo:#F6F7F2;--sup:#fff;--texto:#23271F;
+  --suave:#5E6656;--borde:#D5DACC;--error:#B3261E;--error-suave:#FBE9E7;--radio:8px;
+  --fuente:"Archivo",system-ui,sans-serif
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:var(--fuente);color:var(--texto);background:var(--fondo);font-variant-numeric:tabular-nums;line-height:1.45}
+button{font:inherit;cursor:pointer}
+.aviso{background:var(--oro-suave);color:var(--oro-texto);text-align:center;padding:7px;font-size:14px;font-weight:600}
+.marco{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:calc(100% - 34px)}
+nav{background:var(--hoja);color:#fff;padding:18px 12px;display:flex;flex-direction:column;gap:4px}
+.logo{display:flex;align-items:center;gap:10px;margin:0 6px 22px}
+.logo .sol{width:42px;height:42px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:22px}
+.logo b{font-stretch:125%;font-size:19px;letter-spacing:.5px}
+.logo small{display:block;color:var(--oro);font-weight:600;font-size:12px}
+nav button{display:flex;align-items:center;gap:12px;min-height:46px;padding:0 14px;border:0;border-radius:var(--radio);background:none;color:#fff;font-weight:600;text-align:left}
+nav button:hover{background:rgb(255 255 255/.1)}
+nav button.on{background:rgb(255 255 255/.14);color:var(--oro);box-shadow:inset 3px 0 0 var(--oro)}
+nav .pie{margin-top:auto;font-size:13px;opacity:.8;padding:10px 14px;border-top:1px solid rgb(255 255 255/.15)}
+main{padding:28px clamp(16px,3vw,40px);min-width:0}
+h1{font-stretch:125%;font-size:28px;margin:0 0 4px}
+.sub{color:var(--suave);margin:0 0 22px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:22px}
+.kpi{background:var(--sup);border:1px solid var(--borde);border-radius:12px;padding:16px 18px}
+.kpi small{color:var(--suave);font-weight:600}
+.kpi b{display:block;font-size:28px;margin-top:2px;font-stretch:110%}
+.kpi.oro{background:var(--oro-suave);border-color:#f0d589}.kpi.oro small,.kpi.oro b{color:var(--oro-texto)}
+.grandes{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:22px}
+.grande{background:var(--hoja);color:#fff;border:0;border-radius:14px;padding:22px;text-align:left;font-size:19px;font-weight:700;min-height:110px;display:flex;flex-direction:column;justify-content:space-between}
+.grande:hover{background:var(--hoja-osc)}.grande span{font-size:30px}
+.grande.claro{background:var(--sup);color:var(--hoja);border:2px solid var(--hoja)}
+.caja{background:var(--sup);border:1px solid var(--borde);border-radius:12px;padding:18px;margin-bottom:18px}
+.caja h2{font-size:18px;margin:0 0 12px}
+.alerta{background:var(--oro-suave);color:var(--oro-texto);border-left:4px solid var(--oro);padding:10px 14px;border-radius:6px;margin-bottom:8px;font-weight:600}
+.venta{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:18px}
+@media(max-width:1000px){.venta{grid-template-columns:1fr}}
+input[type=search]{width:100%;padding:13px 15px;font:inherit;font-size:17px;border:2px solid var(--borde);border-radius:var(--radio);margin-bottom:12px}
+input[type=search]:focus{outline:none;border-color:var(--oro);box-shadow:0 0 0 3px rgb(242 177 0/.35)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chips button{border:1px solid var(--borde);background:var(--sup);border-radius:999px;padding:7px 15px;font-weight:600;color:var(--suave)}
+.chips button.on{background:var(--hoja);border-color:var(--hoja);color:#fff}
+.prods{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:12px}
+.prod{background:var(--sup);border:1px solid var(--borde);border-radius:12px;padding:14px}
+.prod b{display:block}.prod small{color:var(--suave)}
+.pres{display:flex;flex-direction:column;gap:7px;margin-top:10px}
+.pres button{display:flex;justify-content:space-between;align-items:center;border:1px solid #e6cf86;background:var(--oro-suave);color:var(--oro-texto);border-radius:var(--radio);padding:9px 12px;font-weight:700}
+.pres button.kg{background:var(--lima-suave);border-color:#c4df9f;color:var(--lima-texto)}
+.pres button:disabled{opacity:.4;cursor:not-allowed}
+.pres em{font-style:normal;font-size:12px;color:var(--suave);margin:-3px 0 2px 4px}
+.carrito{position:sticky;top:20px;align-self:start}
+.linea{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--borde)}
+.linea small{color:var(--suave)}
+.cant{display:flex;align-items:center;gap:7px;font-weight:700}
+.cant button{width:30px;height:30px;border:1px solid var(--borde);background:var(--sup);border-radius:6px;font-size:17px}
+.vacio{color:var(--suave);text-align:center;padding:26px 0}
+.total{display:flex;justify-content:space-between;font-size:26px;font-weight:800;margin:14px 0;font-stretch:110%}
+.pagos{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.pagos button{padding:11px;border:2px solid var(--borde);border-radius:var(--radio);background:var(--sup);font-weight:600}
+.pagos button.on{border-color:var(--hoja);background:var(--hoja-suave);color:var(--hoja)}
+.primario{width:100%;padding:15px;border:0;border-radius:10px;background:var(--hoja);color:#fff;font-size:19px;font-weight:800}
+.primario:hover{background:var(--hoja-osc)}.primario:disabled{background:#9fb8a5;cursor:not-allowed}
+.secundario{padding:10px 16px;border:2px solid var(--hoja);border-radius:var(--radio);background:var(--sup);color:var(--hoja);font-weight:700}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;color:var(--suave);font-size:14px;padding:10px 8px;border-bottom:2px solid var(--borde)}
+td{padding:11px 8px;border-bottom:1px solid var(--borde)}
+td.n,th.n{text-align:right}
+.etq{display:inline-block;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:700}
+.etq.ok{background:var(--hoja-suave);color:var(--hoja)}.etq.bajo{background:var(--oro-suave);color:var(--oro-texto)}.etq.cero{background:var(--error-suave);color:var(--error)}
+.entra{color:var(--hoja);font-weight:700}.sale{color:var(--error);font-weight:700}
+.fila{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px dashed var(--borde)}
+.fila.total2{font-size:20px;font-weight:800;border-bottom:0}
+.barras{display:flex;align-items:flex-end;gap:12px;height:190px;padding-top:10px}
+.barras div{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end;font-size:13px;color:var(--suave)}
+.barras i{width:100%;max-width:56px;background:var(--hoja);border-radius:6px 6px 0 0}
+.barras div:last-child i{background:var(--oro)}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:900px){.dos{grid-template-columns:1fr}}
+dialog{border:0;border-radius:14px;padding:0;max-width:92vw}
+dialog::backdrop{background:rgb(0 0 0/.45)}
+.ticket{font-family:"Courier New",monospace;font-size:13px;padding:22px;width:310px}
+.ticket hr{border:0;border-top:1px dashed #888}.ticket .c{text-align:center}.ticket .r{display:flex;justify-content:space-between}
+.qr{width:84px;height:84px;margin:8px auto;background:repeating-conic-gradient(#222 0 25%,#fff 0 50%) 0 0/12px 12px;border:4px solid #fff;outline:1px solid #222}
+.dlgpie{padding:0 22px 22px;display:flex;gap:8px}
+.kardex{padding:22px;width:640px;max-width:92vw}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--hoja);color:#fff;padding:13px 22px;border-radius:10px;font-weight:700;transition:transform .3s;z-index:9}
+.toast.ver{transform:translateX(-50%) translateY(0)}
+@media(max-width:760px){.marco{grid-template-columns:1fr}nav{flex-direction:row;overflow-x:auto;padding:8px}.logo,nav .pie{display:none}nav button{white-space:nowrap}}
+</style>
+</head>
+<body>
+<div class="aviso">🌱 Demo con datos ficticios · Todo pasa en tu navegador, no se guarda nada</div>
+<div class="marco">
+  <nav id="menu">
+    <div class="logo"><div class="sol">🌾</div><div><b>AGROCAJA</b><small>Sistema para agrotiendas</small></div></div>
+    <button data-v="inicio">🏠 Inicio</button>
+    <button data-v="venta">🛒 Venta</button>
+    <button data-v="stock">📦 Stock y kardex</button>
+    <button data-v="caja">💵 Mi caja</button>
+    <button data-v="reportes">📊 Reportes</button>
+    <div class="pie">Cajera: <b>Demo</b><br>Turno abierto 08:00</div>
+  </nav>
+  <main id="vista"></main>
+</div>
+<dialog id="dlg"></dialog>
+<div class="toast" id="toast"></div>
+<script>
+// ---------- Datos ficticios ----------
+const productos=[
+ {n:"Urea agrícola 46%",c:"Fertilizantes",u:"saco",p:[{d:"Saco 50 kg",pr:135,k:50},{d:"Kilo suelto",pr:3,k:1,kg:1}],st:2150,min:500},
+ {n:"Fosfato diamónico",c:"Fertilizantes",u:"saco",p:[{d:"Saco 50 kg",pr:170,k:50},{d:"Kilo suelto",pr:3.8,k:1,kg:1}],st:900,min:400},
+ {n:"Sulfato de potasio",c:"Fertilizantes",u:"saco",p:[{d:"Saco 50 kg",pr:155,k:50}],st:250,min:300},
+ {n:"Abono foliar 20-20-20",c:"Fertilizantes",u:"kg",p:[{d:"Bolsa 1 kg",pr:22,k:1}],st:25,min:10},
+ {n:"Semilla de maíz híbrido",c:"Semillas",u:"kg",p:[{d:"Bolsa 15 kg",pr:280,k:15},{d:"Kilo",pr:20,k:1,kg:1}],st:210,min:60},
+ {n:"Semilla de arroz",c:"Semillas",u:"kg",p:[{d:"Saco 40 kg",pr:190,k:40}],st:800,min:200},
+ {n:"Ivermectina 1%",c:"Veterinarios",u:"und",p:[{d:"Frasco 500 ml",pr:48,k:1}],st:15,min:5},
+ {n:"Vitamina ADE",c:"Veterinarios",u:"und",p:[{d:"Frasco 100 ml",pr:18,k:1}],st:4,min:6},
+ {n:"Herbicida glifosato",c:"Agroquímicos",u:"l",p:[{d:"Litro",pr:28,k:1},{d:"Galón (4 L)",pr:95,k:4}],st:60,min:20},
+ {n:"Fungicida mancozeb",c:"Agroquímicos",u:"kg",p:[{d:"Kilo",pr:32,k:1}],st:0,min:10}
+];
+productos.forEach(p=>p.mov=[{f:"Ayer 17:40",t:"Inventario inicial",q:p.st}]);
+const caja={fondo:300,efectivo:0,yape:0,transf:0,credito:0,ventas:[]};
+const semana=[["Lun",4210],["Mar",3880],["Mié",5120],["Jue",4630],["Vie",6240],["Sáb",7350],["Hoy",0]];
+let vista="inicio",cat="Todas",pago="Efectivo",carrito=[],num=1531;
+const $=id=>document.getElementById(id),S=v=>"S/ "+v.toLocaleString("es-PE",{minimumFractionDigits:2,maximumFractionDigits:2});
+const unidad=p=>({saco:"kg",kg:"kg",und:"und",l:"L"}[p.u]);
+const estado=p=>p.st<=0?["cero","Agotado"]:p.st<p.min?["bajo","Por acabarse"]:["ok","Bien"];
+const hoy=()=>caja.ventas.reduce((s,v)=>s+v.t,0);
+function toast(t){const e=$("toast");e.textContent=t;e.classList.add("ver");setTimeout(()=>e.classList.remove("ver"),2200)}
+
+// ---------- Vistas ----------
+const V={
+ inicio(){
+  const bajos=productos.filter(p=>p.st<p.min);
+  return `<h1>Buenos días 👋</h1><p class="sub">Esto es lo que pasa hoy en la tienda.</p>
+  <div class="kpis">
+   <div class="kpi"><small>Vendido hoy</small><b>${S(hoy())}</b></div>
+   <div class="kpi"><small>Ventas</small><b>${caja.ventas.length}</b></div>
+   <div class="kpi"><small>Efectivo en el cajón</small><b>${S(caja.fondo+caja.efectivo)}</b></div>
+   <div class="kpi oro"><small>Productos por acabarse</small><b>${bajos.length}</b></div>
+  </div>
+  <div class="grandes">
+   <button class="grande" onclick="ir('venta')"><span>🛒</span>Nueva venta</button>
+   <button class="grande claro" onclick="ir('stock')"><span>📦</span>Ver stock</button>
+   <button class="grande claro" onclick="ir('caja')"><span>💵</span>Mi caja</button>
+  </div>
+  <div class="caja"><h2>Avisos</h2>${bajos.map(p=>`<div class="alerta">⚠️ ${p.n}: quedan ${p.st} ${unidad(p)} (mínimo ${p.min})</div>`).join("")||"<p class='vacio'>Todo en orden ✅</p>"}</div>`},
+ venta(){
+  return `<h1>Venta</h1><p class="sub">Toca una presentación para agregarla. El saco va en dorado y lo suelto en verde.</p>
+  <div class="venta"><section>
+   <input type="search" id="buscar" placeholder="🔍 Escribe para buscar… (ej: urea)" autofocus>
+   <div class="chips">${["Todas",...new Set(productos.map(p=>p.c))].map(c=>`<button class="${c===cat?"on":""}" onclick="cat='${c}';pintar()">${c}</button>`).join("")}</div>
+   <div class="prods" id="prods"></div></section>
+   <aside class="caja carrito"><h2>Venta actual</h2><div id="lineas"></div>
+    <div class="total"><span>Total</span><span>${S(totalCarrito())}</span></div>
+    <div class="pagos">${["Efectivo","Yape","Transferencia","Crédito"].map(p=>`<button class="${p===pago?"on":""}" onclick="pago='${p}';pintar()">${p}</button>`).join("")}</div>
+    <button class="primario" ${carrito.length?"":"disabled"} onclick="cobrar()">Cobrar ${carrito.length?S(totalCarrito()):""}</button>
+   </aside></div>`},
+ stock(){
+  return `<h1>Stock y kardex</h1><p class="sub">Cada entrada y salida queda registrada. Toca "Kardex" para ver la historia de un producto.</p>
+  <div class="caja"><table><tr><th>Producto</th><th>Categoría</th><th class="n">Stock</th><th>Estado</th><th></th></tr>
+  ${productos.map((p,i)=>{const[e,t]=estado(p);const sacos=p.u==="saco"?` <small style="color:var(--suave)">(${Math.floor(p.st/50)} sacos + ${p.st%50} kg)</small>`:"";return`<tr><td><b>${p.n}</b></td><td>${p.c}</td><td class="n">${p.st} ${unidad(p)}${sacos}</td><td><span class="etq ${e}">${t}</span></td><td class="n"><button class="secundario" onclick="kardex(${i})">Kardex</button></td></tr>`}).join("")}
+  </table></div>`},
+ caja(){
+  const esperado=caja.fondo+caja.efectivo;
+  return `<h1>Mi caja</h1><p class="sub">Lo que debe haber en el cajón, sin hacer cuentas a mano.</p>
+  <div class="dos"><div class="caja"><h2>💵 Efectivo</h2>
+   <div class="fila"><span>Fondo de caja (para dar cambio)</span><b>${S(caja.fondo)}</b></div>
+   <div class="fila"><span>Ventas en efectivo</span><b>${S(caja.efectivo)}</b></div>
+   <div class="fila total2"><span>Debe haber en el cajón</span><span>${S(esperado)}</span></div></div>
+  <div class="caja"><h2>📱 Otros pagos (no están en el cajón)</h2>
+   <div class="fila"><span>Yape</span><b>${S(caja.yape)}</b></div>
+   <div class="fila"><span>Transferencias</span><b>${S(caja.transf)}</b></div>
+   <div class="fila"><span>Al crédito (por cobrar)</span><b>${S(caja.credito)}</b></div>
+   <div class="fila total2"><span>Total vendido</span><span>${S(hoy())}</span></div></div></div>
+  <div class="caja"><h2>Ventas de hoy</h2>${caja.ventas.length?`<table><tr><th>Boleta</th><th>Hora</th><th>Pago</th><th class="n">Total</th></tr>${caja.ventas.map(v=>`<tr><td>${v.b}</td><td>${v.h}</td><td>${v.p}</td><td class="n"><b>${S(v.t)}</b></td></tr>`).join("")}</table>`:`<p class="vacio">Todavía no hay ventas. <button class="secundario" onclick="ir('venta')">Hacer una venta</button></p>`}</div>`},
+ reportes(){
+  semana[6][1]=hoy();const max=Math.max(...semana.map(s=>s[1]),1);
+  const vendidos={};caja.ventas.forEach(v=>v.l.forEach(l=>vendidos[l.n]=(vendidos[l.n]||0)+l.t));
+  const top=Object.entries(vendidos).sort((a,b)=>b[1]-a[1]);
+  return `<h1>Reportes</h1><p class="sub">Se pueden imprimir o bajar en Excel en el sistema real.</p>
+  <div class="dos"><div class="caja"><h2>Ventas de la semana</h2><div class="barras">${semana.map(([d,v])=>`<div><small>${v?Math.round(v/100)/10+"k":"–"}</small><i style="height:${Math.max(v/max*150,3)}px"></i>${d}</div>`).join("")}</div></div>
+  <div class="caja"><h2>Más vendidos hoy</h2>${top.length?`<table>${top.map(([n,t])=>`<tr><td>${n}</td><td class="n"><b>${S(t)}</b></td></tr>`).join("")}</table>`:"<p class='vacio'>Haz una venta y aparece aquí.</p>"}</div></div>`}
+};
+
+// ---------- Venta ----------
+function pintarProds(){
+ const q=($("buscar")?.value||"").toLowerCase();
+ $("prods").innerHTML=productos.map((p,i)=>({p,i})).filter(({p})=>(cat==="Todas"||p.c===cat)&&p.n.toLowerCase().includes(q)).map(({p,i})=>`
+  <div class="prod"><b>${p.n}</b><small>${p.c} · quedan ${disponible(i)} ${unidad(p)}</small><div class="pres">${p.p.map((x,j)=>`<button class="${x.kg?"kg":""}" ${disponible(i)<x.k?"disabled":""} onclick="agregar(${i},${j})"><span>${x.d}</span><span>${S(x.pr)}</span></button>`).join("")}</div></div>`).join("")||"<p class='vacio'>No hay productos con ese nombre.</p>"}
+function disponible(i){return productos[i].st-carrito.filter(l=>l.i===i).reduce((s,l)=>s+l.q*productos[i].p[l.j].k,0)}
+function agregar(i,j){const l=carrito.find(l=>l.i===i&&l.j===j);l?l.q++:carrito.push({i,j,q:1});pintar()}
+function cambiar(k,d){const l=carrito[k];if(d>0&&disponible(l.i)<productos[l.i].p[l.j].k)return toast("No hay más stock");l.q+=d;if(l.q<=0)carrito.splice(k,1);pintar()}
+function totalCarrito(){return carrito.reduce((s,l)=>s+l.q*productos[l.i].p[l.j].pr,0)}
+function pintarLineas(){$("lineas").innerHTML=carrito.length?carrito.map((l,k)=>{const p=productos[l.i],x=p.p[l.j];return`<div class="linea"><div><b>${p.n}</b><br><small>${x.d} · ${S(x.pr)}</small></div><div class="cant"><button onclick="cambiar(${k},-1)">−</button>${l.q}<button onclick="cambiar(${k},1)">+</button></div><b>${S(l.q*x.pr)}</b></div>`}).join(""):"<p class='vacio'>Toca un producto para empezar.</p>"}
+function cobrar(){
+ const t=totalCarrito(),h=new Date().toLocaleTimeString("es-PE",{hour:"2-digit",minute:"2-digit"}),b="B001-"+String(num++).padStart(6,"0");
+ const l=carrito.map(l=>{const p=productos[l.i],x=p.p[l.j],q=l.q*x.k;p.st-=q;p.mov.unshift({f:"Hoy "+h,t:"Venta "+b,q:-q});return{n:p.n,d:x.d,q:l.q,t:l.q*x.pr}});
+ caja.ventas.unshift({b,h,p:pago,t,l});caja[{Efectivo:"efectivo",Yape:"yape",Transferencia:"transf","Crédito":"credito"}[pago]]+=t;
+ $("dlg").innerHTML=`<div class="ticket"><div class="c"><b>AGROCAJA DEMO S.A.C.</b><br>RUC 20000000000<br>BOLETA DE VENTA ELECTRÓNICA<br><b>${b}</b><br>${new Date().toLocaleDateString("es-PE")} ${h}</div><hr>
+  ${l.map(x=>`<div>${x.q} x ${x.n}</div><div class="r"><small>${x.d}</small><span>${S(x.t)}</span></div>`).join("")}<hr>
+  <div class="r"><b>TOTAL</b><b>${S(t)}</b></div><div class="r"><span>Pagó con</span><span>${pago}</span></div><hr>
+  <div class="qr"></div><div class="c">Representación impresa de la<br>boleta electrónica (demo,<br>sin validez tributaria)</div></div>
+  <div class="dlgpie"><button class="primario" onclick="dlg.close()">Listo, nueva venta</button></div>`;
+ carrito=[];pago="Efectivo";pintar();$("dlg").showModal()}
+
+// ---------- Kardex ----------
+function kardex(i){const p=productos[i];
+ $("dlg").innerHTML=`<div class="kardex"><h2 style="margin-top:0">Kardex · ${p.n}</h2><p class="sub">Stock ahora: <b>${p.st} ${unidad(p)}</b>. Ningún número cambia sin un movimiento.</p>
+ <table><tr><th>Cuándo</th><th>Qué pasó</th><th class="n">Cantidad</th></tr>${p.mov.map(m=>`<tr><td>${m.f}</td><td>${m.t}</td><td class="n ${m.q>0?"entra":"sale"}">${m.q>0?"+":""}${m.q} ${unidad(p)}</td></tr>`).join("")}</table>
+ <p style="margin-top:16px"><button class="secundario" onclick="dlg.close()">Cerrar</button></p></div>`;$("dlg").showModal()}
+
+// ---------- Navegación ----------
+function ir(v){vista=v;pintar();scrollTo(0,0)}
+function pintar(){
+ const q=$("buscar")?.value||"";
+ $("vista").innerHTML=V[vista]();
+ if(vista==="venta"){$("buscar").value=q;$("buscar").oninput=pintarProds;pintarProds();pintarLineas()}
+ document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===vista))}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>ir(b.dataset.v));
+pintar();
+</script>
+</body>
+</html>
