@@ -16,7 +16,7 @@ En la demo puedes **cambiar entre Cajera y Administrador** (arriba) y ver las do
 
 Prueba esto: vende algo como Cajera, anúlalo y cambia a Administrador.
 
-> ℹ️ Este repositorio es una **muestra pública**. El código completo es privado porque pertenece a un cliente. Aquí está la idea, la arquitectura y una demo interactiva.
+> **Sobre el código de este repositorio:** la demo está hecha en HTML, CSS y JavaScript para que funcione en cualquier navegador sin instalar nada, con datos inventados. **El sistema real está hecho en C# (.NET), React y PostgreSQL**, con arquitectura en capas y más de 1500 pruebas automáticas. Ese código es privado porque pertenece a un cliente; aquí se muestra cómo funciona y cómo está armado.
 
 ---
 
