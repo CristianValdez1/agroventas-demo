@@ -2,7 +2,7 @@
 
 ![.NET](https://img.shields.io/badge/.NET-512BD4?style=flat-square&logo=dotnet&logoColor=white) ![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white) ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
 
-[![Probar la demo](https://img.shields.io/badge/▶_Probar_la_demo-4F6150?style=for-the-badge)](https://agroventas-demo.netlify.app/)
+[![Probar la demo](https://img.shields.io/badge/▶_Probar_la_demo-4F6150?style=for-the-badge)](https://agroventas-demo.netlify.app/) [![Ver la arquitectura](https://img.shields.io/badge/Ver_la_arquitectura-E0B26E?style=for-the-badge)](https://github.com/CristianValdez1/agrocaja-arquitectura)
 
 Sistema de **caja, inventario y facturación electrónica** hecho a la medida de una tienda de productos agropecuarios en Perú (fertilizantes, semillas, productos veterinarios). Hoy se usa todos los días en una tienda real.
 
