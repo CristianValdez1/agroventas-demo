@@ -17,6 +17,8 @@ En la demo puedes **cambiar entre Cajera y Administrador** (arriba) y ver las do
 Prueba esto: vende algo como Cajera, anúlalo y cambia a Administrador.
 
 > **Sobre el código de este repositorio:** la demo está hecha en HTML, CSS y JavaScript para que funcione en cualquier navegador sin instalar nada, con datos inventados. **El sistema real está hecho en C# (.NET), React y PostgreSQL**, con arquitectura en capas y más de 1500 pruebas automáticas. Ese código es privado porque pertenece a un cliente; aquí se muestra cómo funciona y cómo está armado.
+>
+> **¿Quieres ver cómo está hecho por dentro?** La arquitectura en capas que uso en .NET y React está en [agrocaja-arquitectura](https://github.com/CristianValdez1/agrocaja-arquitectura), con pruebas automáticas, JWT y Docker.
 
 ---
 
